@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Create a TTU Marketplace account.">
+  <title>Create account | TTU Marketplace</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="login.html" aria-label="TTU Marketplace sign in">TTU Marketplace</a>
+  </header>
+
+  <main class="auth-shell">
+    <section class="auth-card account-card" aria-labelledby="page-title">
+      <p class="eyebrow">Join the community</p>
+      <h1 id="page-title">Create your account</h1>
+      <p class="intro">First, tell us a little about yourself.</p>
+
+      <ol class="step-indicator" aria-label="Account creation progress">
+        <li class="step-current" aria-current="step"><span>1</span> Your details</li>
+        <li><span>2</span> Sign-in details</li>
+      </ol>
+
+      <form class="auth-form" action="create-account-credentials.html" method="get">
+        <div class="form-field">
+          <label for="full-name">Full name</label>
+          <input id="full-name" name="name" type="text" placeholder="Your first and last name"
+                 autocomplete="name" required>
+        </div>
+        <div class="form-field">
+          <label for="dob">Date of birth</label>
+          <input id="dob" name="dob" type="date" autocomplete="bday" required>
+          <p class="field-help">Enter your date of birth to continue.</p>
+        </div>
+        <button class="button button-primary" type="submit">Continue</button>
+      </form>
+
+      <p class="signup-prompt existing-account">Already have an account? <a href="login.html">Sign in</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>TTU Marketplace · A marketplace for the Texas Tech community</p>
+  </footer>
+</body>
+</html>
