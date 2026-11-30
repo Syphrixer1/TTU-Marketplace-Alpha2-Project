@@ -214,7 +214,7 @@ main {
     width: fit-content;
     padding: 3px 14px;
     margin: 7px auto 15px;
-    font-size: 13px;
+    font-size: 18px;
 }
 
 .products-container {
@@ -230,8 +230,8 @@ main {
 /* PRODUCT CARDS */
 
 .product-card {
-    width: 120px;
-    height: 132px;
+    width: clamp(138px, 18vw, 220px);
+    min-height: 174px;
     border: 9px solid black;
     background-color: white;
     display: flex;
@@ -242,7 +242,7 @@ main {
 
 .product-image {
     width: 100%;
-    height: 85px;
+    aspect-ratio: 1.45;
     background-color: #cc0000;
     display: flex;
     align-items: center;
@@ -258,7 +258,7 @@ main {
 
 .product-info {
     background-color: white;
-    padding: 5px 3px;
+    padding: 8px;
     display: flex;
     flex-direction: column;
     flex: 1;
@@ -266,16 +266,25 @@ main {
 }
 
 .product-info h3 {
-    font-size: 11px;
+    font-size: 16px;
     font-weight: normal;
     line-height: 1.15;
 }
 
 .price {
-    font-size: 8px;
+    font-size: 14px;
     text-align: right;
 }
 
+
+.textbook-card {
+    color: inherit;
+}
+
+.textbook-card:hover h3,
+.textbook-card:focus-visible h3 {
+    text-decoration: underline;
+}
 
 /* FOOTER */
 
