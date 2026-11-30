@@ -12,6 +12,7 @@
   <a class="skip-link" href="#checkout-form">Skip to checkout form</a>
 
   <header class="site-header">
+    <p class="checkout-tab" aria-hidden="true">Buying</p>
     <a class="site-brand" href="index.html">TTU Marketplace</a>
     <nav class="primary-navigation" aria-label="Primary navigation">
       <a href="index.html">Home</a>
@@ -86,7 +87,11 @@
             </label>
           </section>
 
-          <p>Payment details are handled by a payment provider in a live checkout.</p>
+          <div class="demo-card-details" aria-label="Example payment details">
+            <p>Card Number <span>1234 5678 9012 3456</span></p>
+            <p>Expiration Date <span>MM/YY</span></p>
+            <p>CVV <span>Example only</span></p>
+          </div>
         </fieldset>
       </form>
 

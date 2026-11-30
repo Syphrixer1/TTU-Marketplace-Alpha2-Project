@@ -753,3 +753,9 @@
   outline: 3px solid #1b65d8;
   outline-offset: 3px;
 }
+
+/* Scale the original Figma frame as a unit on narrower windows. */
+.example-listing {
+  width: 1440px;
+  margin-inline: auto;
+}

@@ -1,5 +1,3 @@
-.listing-tools,
-.listing-actions,
 .checkout-tools,
 .payment-options,
 .purchase-actions {
@@ -9,18 +7,15 @@
   gap: 0.75rem;
 }
 
-.listing-tools,
 .checkout-tools {
   margin-bottom: 1.5rem;
 }
 
-.listing-tools input,
 .checkout-search input {
   min-width: 0;
   max-width: 100%;
 }
 
-.listing-details,
 .checkout-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -28,21 +23,6 @@
   align-items: start;
 }
 
-.listing-photo {
-  display: block;
-  width: 100%;
-  max-height: 25rem;
-  object-fit: contain;
-  background: #f5f5f5;
-}
-
-.listing-price {
-  font-size: 1.5rem;
-  font-weight: 700;
-}
-
-.listing-actions button,
-.review-button,
 .checkout-search button,
 .submit-purchase {
   background: #b52f20;
@@ -51,17 +31,6 @@
   padding: 0.65rem 0.9rem;
   font: inherit;
   cursor: pointer;
-}
-
-#review-dialog {
-  width: min(28rem, calc(100% - 2rem));
-}
-
-#review-dialog textarea {
-  display: block;
-  width: 100%;
-  min-height: 6rem;
-  margin-block: 0.5rem;
 }
 
 .checkout-search {
@@ -137,13 +106,39 @@
   text-align: right;
 }
 
-@media (max-width: 720px) {
-  .listing-details,
-  .checkout-layout {
-    grid-template-columns: minmax(0, 1fr);
-  }
+/* Checkout follows the Figma form and summary panels. */
+.checkout-tab {
+  margin: 0;
+  background: #d9d9d9;
+  color: #111;
+  font-weight: 700;
+  padding: 0.35rem 0.65rem;
+}
 
-  .listing-photo {
-    max-height: 16rem;
-  }
+.checkout-tools { justify-content: flex-end; }
+.checkout-create-listing,
+.checkout-search { background: #d9d9d9; padding: 0.35rem 0.65rem; }
+.checkout-layout { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+.checkout-form,
+.summary-panel { background: #d9d9d9; padding: clamp(0.75rem, 2vw, 1.5rem); }
+.checkout-form fieldset { border: 0; padding: 0; }
+.checkout-form legend { font-size: 1.35rem; }
+.shipping-fields { margin-block: 1rem; }
+.shipping-fields input { border: 0; background: #fff; }
+.payment-options { flex-direction: column; align-items: flex-start; margin-block: 0.75rem; }
+.payment-option strong { background: #fff; padding: 0.3rem; }
+.demo-card-details { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.demo-card-details span { display: block; padding: 0.3rem 0.5rem; background: #fff; }
+.purchase-summary { border: 0; padding: 0; }
+.summary-item { background: #fff; padding: 0.75rem; }
+.summary-placeholder { height: clamp(1.5rem, 7vh, 5rem); background: #fff; }
+.purchase-actions { margin-top: 1.25rem; }
+.cancel-purchase,
+.submit-purchase { padding: 0.65rem 0.9rem; font-weight: 700; }
+.cancel-purchase { background: #b52f20; color: white; text-decoration: none; }
+.submit-purchase { background: #16732d; }
+
+@media (max-width: 720px) {
+  .checkout-layout { grid-template-columns: minmax(0, 1fr); }
+  .checkout-tools { justify-content: flex-start; }
 }
