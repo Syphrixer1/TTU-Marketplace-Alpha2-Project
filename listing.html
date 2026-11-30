@@ -6,7 +6,7 @@
 <title>Super Useful Textbook | TTU Marketplace</title>
 <meta charset="utf-8" />
 <link rel="stylesheet" href="listing-globals.css">
-<link rel="stylesheet" href="listing-style.css">
+<link rel="stylesheet" href="listing-style.css?v=desktop-fit-2">
 </head>
 <body>
 <main class="example-listing" aria-label="Marketplace listing details"><div class="rectangle" aria-hidden="true"></div>
@@ -103,7 +103,9 @@
 <script>
   const listingFrame = document.querySelector('.example-listing');
   function fitListingFrame() {
-    const scale = Math.min(1, document.documentElement.clientWidth / 1440);
+    const widthScale = document.documentElement.clientWidth / 1440;
+    const heightScale = window.innerHeight / 1024;
+    const scale = Math.min(widthScale, Math.max(1, heightScale));
     listingFrame.style.zoom = scale;
   }
   window.addEventListener('resize', fitListingFrame);
