@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Enter shipping information and review your TTU Marketplace purchase.">
   <title>Checkout | TTU Marketplace</title>
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/page-layouts.css">
 </head>
 <body class="checkout-body">
   <a class="skip-link" href="#checkout-form">Skip to checkout form</a>
 
-  <header class="checkout-header">
-    <p class="checkout-tab" aria-hidden="true">Buying</p>
-    <a class="checkout-brand" href="index.html">TTU Marketplace</a>
-    <nav class="checkout-navigation" aria-label="Primary navigation">
+  <header class="site-header">
+    <a class="site-brand" href="index.html">TTU Marketplace</a>
+    <nav class="primary-navigation" aria-label="Primary navigation">
       <a href="index.html">Home</a>
       <a href="index.html#listings">Buying</a>
       <a href="create-listing.html">Selling</a>
@@ -22,14 +22,14 @@
     </nav>
   </header>
 
-  <main class="checkout-main">
-    <h1 class="visually-hidden">Checkout</h1>
+  <main class="site-main checkout-main">
+    <h1>Checkout</h1>
     <section class="checkout-tools" aria-label="Marketplace tools">
       <a class="checkout-create-listing" href="create-listing.html">Create Listing</a>
       <form class="checkout-search" action="index.html" method="get" role="search" aria-label="Search marketplace">
         <label class="visually-hidden" for="checkout-search-input">Search marketplace</label>
         <input id="checkout-search-input" name="q" type="search" placeholder="Search">
-        <button type="submit" aria-label="Submit search"></button>
+        <button type="submit">Search</button>
       </form>
     </section>
 
@@ -122,7 +122,7 @@
     </section>
   </main>
 
-  <footer class="checkout-footer">
+  <footer class="site-footer">
     <p>TTU Marketplace | ENGR 1340 Project 2</p>
   </footer>
 <script>

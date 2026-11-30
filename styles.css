@@ -3,12 +3,14 @@
 }
 
 html {
-  min-width: 320px;
   background: #202020;
 }
 
 body {
   min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
   margin: 0;
   padding: 1.5rem;
   color: #111;
@@ -87,7 +89,7 @@ input:focus-visible {
 }
 
 .site-main {
-  min-height: 620px;
+  flex: 1;
   padding: 1.5rem 2.25rem 3rem;
   background: #fff;
 }
@@ -314,7 +316,6 @@ input:focus-visible {
   }
 
   .site-main {
-    min-height: calc(100vh - 150px);
     padding: 1.25rem 1rem 2rem;
   }
 

@@ -1,0 +1,149 @@
+.listing-tools,
+.listing-actions,
+.checkout-tools,
+.payment-options,
+.purchase-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.listing-tools,
+.checkout-tools {
+  margin-bottom: 1.5rem;
+}
+
+.listing-tools input,
+.checkout-search input {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.listing-details,
+.checkout-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.listing-photo {
+  display: block;
+  width: 100%;
+  max-height: 25rem;
+  object-fit: contain;
+  background: #f5f5f5;
+}
+
+.listing-price {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.listing-actions button,
+.review-button,
+.checkout-search button,
+.submit-purchase {
+  background: #b52f20;
+  border: 0;
+  color: white;
+  padding: 0.65rem 0.9rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+#review-dialog {
+  width: min(28rem, calc(100% - 2rem));
+}
+
+#review-dialog textarea {
+  display: block;
+  width: 100%;
+  min-height: 6rem;
+  margin-block: 0.5rem;
+}
+
+.checkout-search {
+  display: flex;
+  max-width: 100%;
+}
+
+.checkout-form fieldset {
+  min-inline-size: 0;
+  margin: 0 0 1rem;
+  border: 1px solid #bbb;
+  padding: 1rem;
+}
+
+.shipping-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 1rem;
+}
+
+.shipping-fields label,
+.shipping-fields input {
+  display: block;
+  min-width: 0;
+}
+
+.shipping-fields input {
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.5rem;
+  font: inherit;
+}
+
+.payment-option {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.payment-option img {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.purchase-summary {
+  border: 1px solid #bbb;
+  padding: 1rem;
+}
+
+.purchase-summary > h2 {
+  margin-top: 0;
+}
+
+.summary-item,
+.order-totals {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.5rem 1rem;
+  align-items: center;
+}
+
+.summary-item img {
+  width: 3rem;
+  max-width: 100%;
+}
+
+.summary-item h2 {
+  font-size: 1.05rem;
+}
+
+.order-totals dd {
+  margin: 0;
+  text-align: right;
+}
+
+@media (max-width: 720px) {
+  .listing-details,
+  .checkout-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .listing-photo {
+    max-height: 16rem;
+  }
+}
