@@ -7,8 +7,10 @@
 <meta charset="utf-8" />
 <link rel="stylesheet" href="listing-globals.css">
 <link rel="stylesheet" href="listing-style.css?v=desktop-fit-2">
+  <link rel="stylesheet" href="css/desktop-frame.css">
+  <script src="desktop-frame.js" defer></script>
 </head>
-<body>
+<body class="desktop-frame">
 <main class="example-listing" aria-label="Marketplace listing details"><div class="rectangle" aria-hidden="true"></div>
 <div class="img" aria-hidden="true"></div>
 <button class="group purchase-button" type="button" aria-label="Buy Super Useful Textbook for 60 dollars"><span class="div" aria-hidden="true"></span>
@@ -99,17 +101,6 @@
         'Review preview: ' + document.querySelector('#review-text').value;
     }
   });
-</script>
-<script>
-  const listingFrame = document.querySelector('.example-listing');
-  function fitListingFrame() {
-    const widthScale = document.documentElement.clientWidth / 1440;
-    const heightScale = window.innerHeight / 1024;
-    const scale = Math.min(widthScale, Math.max(1, heightScale));
-    listingFrame.style.zoom = scale;
-  }
-  window.addEventListener('resize', fitListingFrame);
-  fitListingFrame();
 </script>
 </body>
 </html>

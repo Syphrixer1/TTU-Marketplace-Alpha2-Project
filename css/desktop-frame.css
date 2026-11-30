@@ -1,0 +1,23 @@
+/* The desktop prototype frames are 1440 × 1024. */
+@media (min-width: 1001px) {
+  html:has(body.desktop-frame) {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background: #fff;
+    scrollbar-gutter: stable both-edges;
+  }
+
+  body.desktop-frame {
+    flex: 0 0 auto;
+    width: 1440px;
+    min-height: 1024px;
+    margin: 0;
+    padding: 0;
+    zoom: var(--desktop-scale, 1);
+  }
+
+  .desktop-frame :is(.site-header, .site-main, .site-footer) {
+    width: 100%;
+  }
+}
