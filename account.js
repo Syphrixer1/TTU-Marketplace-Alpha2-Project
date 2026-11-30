@@ -21,7 +21,7 @@ for (const form of document.querySelectorAll('form[data-next]')) {
     }
     form.reset();
     if (next === 'home') {
-      location.href = 'index.html';
+      location.href = './?v=home-nav';
     } else {
       location.hash = next;
     }
