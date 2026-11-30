@@ -16,7 +16,7 @@
 <div class="text-wrapper-2" >$60.00</div>
 <div class="text-wrapper-3" >Listing price:</div>
 <h1 class="text-wrapper-4" >Super Useful Textbook</h1>
-<h2 class="text-wrapper-5" >[seller]’s Reviews:</h2>
+<h2 id="seller-reviews" tabindex="-1" class="text-wrapper-5" >[seller]’s Reviews:</h2>
 <p class="seller-was-very-easy" >: [seller] was very easy to communicate with &amp; item arrived in a thoughtful package</p>
 <p class="p" >: Shipping was quick, my item came in a good condition.</p>
 <p class="text-wrapper-6" >: Good.</p>
@@ -25,8 +25,8 @@
 <span class="text-wrapper-8" >$60.00</span></p>
 <p class="format-physical" ><span class="span" >Format: </span>
 <span class="text-wrapper-8" >Physical</span></p>
-<a class="explore-seller-s" href="#seller" aria-label="Explore [seller]’s page">Explore [seller]’s <br/>page</a>
-<a class="text-wrapper-9" href="#similar-items">See similar items</a>
+<a class="explore-seller-s" href="#seller-reviews">Seller reviews</a>
+<a class="text-wrapper-9" href="index.html#listings">See similar items</a>
 <button class="group-2 cart-button" type="button" aria-label="Add Super Useful Textbook to cart"><span class="rectangle-2" aria-hidden="true"></span>
 <span class="text-wrapper-10" >Add to Cart</span></button>
 <button class="group-3 review-button" type="button"><span class="rectangle-3" aria-hidden="true"></span>
@@ -39,15 +39,15 @@
 <div class="rectangle-6" ></div>
 <div class="text-wrapper-14" >Buying</div>
 <p class="text-wrapper-15" >TTU Marketplace</p>
-<nav aria-label="Main navigation"><a class="group-6 navigation-link" href="#" aria-label="Home"><span class="rectangle-7" aria-hidden="true"></span>
+<nav aria-label="Main navigation"><a class="group-6 navigation-link" href="index.html" aria-label="Home"><span class="rectangle-7" aria-hidden="true"></span>
 <span class="text-wrapper-16" >Home</span></a>
-<a class="group-7 navigation-link" href="#" aria-label="Buying"><span class="rectangle-8" aria-hidden="true"></span>
+<a class="group-7 navigation-link" href="index.html#listings" aria-label="Buying"><span class="rectangle-8" aria-hidden="true"></span>
 <span class="text-wrapper-17" >Buying</span></a>
-<a class="group-8 navigation-link" href="#" aria-label="Selling"><span class="rectangle-9" aria-hidden="true"></span>
+<a class="group-8 navigation-link" href="create-listing.html" aria-label="Selling"><span class="rectangle-9" aria-hidden="true"></span>
 <span class="text-wrapper-18" >Selling</span></a>
-<a class="group-9 navigation-link" href="#" aria-label="Account"><span class="rectangle-10" aria-hidden="true"></span>
+<a class="group-9 navigation-link" href="sign-in.html" aria-label="Account"><span class="rectangle-10" aria-hidden="true"></span>
 <span class="text-wrapper-19" >Account</span></a>
-<a class="group-10 navigation-link" href="#" aria-label="Cart"><span class="rectangle-11" aria-hidden="true"></span>
+<a class="group-10 navigation-link" href="Cart-index.html" aria-label="Cart"><span class="rectangle-11" aria-hidden="true"></span>
 <span class="text-wrapper-20" >Cart</span></a></nav></header>
 <a class="group-wrapper" href="create-listing.html" aria-label="Create a listing"><span class="group-11"><span class="rectangle-12" aria-hidden="true"></span>
 <span class="text-wrapper-21" >Create Listing</span></span></a>
@@ -70,5 +70,35 @@
 <img class="star-12" src="goldstar.png" alt="" aria-hidden="true" />
 <img class="star-13" src="goldstar.png" alt="" aria-hidden="true" />
 <img class="star-14" src="goldstar.png" alt="" aria-hidden="true" /></main>
+<dialog id="review-dialog">
+  <form method="dialog">
+    <label for="review-text">Your demo review</label>
+    <textarea id="review-text" required></textarea>
+    <button value="cancel" formnovalidate>Cancel</button>
+    <button value="preview">Preview review</button>
+    <p id="review-preview" role="status"></p>
+  </form>
+</dialog>
+<script>
+  document.querySelector('.purchase-button').addEventListener('click', () => {
+    location.href = 'Checkout-index.html?quantity=1';
+  });
+  document.querySelector('.cart-button').addEventListener('click', () => {
+    location.href = 'Cart-index.html?added=textbook';
+  });
+  const search = document.querySelector('#listing-search');
+  search.addEventListener('keydown', event => {
+    if (event.key === 'Enter') location.href = 'index.html?q=' + encodeURIComponent(search.value) + '#listings';
+  });
+  const dialog = document.querySelector('#review-dialog');
+  document.querySelector('.review-button').addEventListener('click', () => dialog.showModal());
+  dialog.querySelector('form').addEventListener('submit', event => {
+    if (event.submitter.value === 'preview') {
+      event.preventDefault();
+      document.querySelector('#review-preview').textContent =
+        'Review preview: ' + document.querySelector('#review-text').value;
+    }
+  });
+</script>
 </body>
 </html>

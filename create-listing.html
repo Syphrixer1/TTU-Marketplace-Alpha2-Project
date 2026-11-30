@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <header class="header"><div class="current-page"><span>Create<br>Listing</span></div><a class="brand" href="create-listing.html">TTU Marketplace</a><nav aria-label="Main navigation"><a href="create-listing.html">Home</a><a href="#other-listings">Buying</a><a href="#listing-form" aria-current="page">Selling</a><button type="button">Account</button><button type="button">Cart</button></nav></header>
+  <header class="header"><div class="current-page"><span>Create<br>Listing</span></div><a class="brand" href="index.html">TTU Marketplace</a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="index.html#listings">Buying</a><a href="#listing-form" aria-current="page">Selling</a><a href="sign-in.html">Account</a><a href="Cart-index.html">Cart</a></nav></header>
   <main>
     <section aria-labelledby="create-listing-heading">
       <h1 id="create-listing-heading" class="visually-hidden">Create Listing</h1>
@@ -27,7 +27,7 @@
                inputmode="decimal" placeholder="00.00" aria-label="Price in US dollars" required>
       </div>
       <div class="field upload-field"><label for="images">Upload Images</label><div class="upload-area"><img class="upload-icon" src="images/upload.svg" alt=""><label class="browse" for="images">Browse Files</label><input id="images" type="file" accept="image/*" multiple><span id="file-status" aria-live="polite"></span></div></div>
-      <div class="actions"><button type="submit">Create</button><button type="reset">Cancel</button><a class="back-link" href="#other-listings">Back to Listings</a></div>
+      <div class="actions"><button type="submit">Create</button><button type="reset">Cancel</button><a class="back-link" href="index.html#listings">Back to Listings</a></div>
       <p id="form-status" role="status"></p>
     </form>
     </section>
@@ -41,7 +41,7 @@
       </div>
     </section>
   </main>
-  <footer class="footer"><a href="create-listing.html">TTU Marketplace</a><p>A marketplace for the Texas Tech community.</p></footer>
+  <footer class="footer"><a href="index.html">TTU Marketplace</a><p>A marketplace for the Texas Tech community.</p></footer>
   <script>
     const form = document.querySelector('form');
     const images = document.querySelector('#images');

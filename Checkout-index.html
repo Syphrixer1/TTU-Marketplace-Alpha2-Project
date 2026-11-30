@@ -15,7 +15,7 @@
     <a class="checkout-brand" href="index.html">TTU Marketplace</a>
     <nav class="checkout-navigation" aria-label="Primary navigation">
       <a href="index.html">Home</a>
-      <a href="index.html" aria-current="page">Buying</a>
+      <a href="index.html#listings">Buying</a>
       <a href="create-listing.html">Selling</a>
       <a href="sign-in.html">Account</a>
       <a href="Cart-index.html">Cart</a>
@@ -34,9 +34,10 @@
     </section>
 
     <section class="checkout-layout" aria-label="Checkout">
-      <form id="checkout-form" class="checkout-form" action="#" method="post">
+      <form id="checkout-form" class="checkout-form" method="post">
         <fieldset class="shipping-section">
-          <legend>Shipping information:</legend>
+          <legend>Demo shipping information</legend>
+          <p>Use sample details for this checkout preview.</p>
           <section class="shipping-fields" aria-label="Shipping address">
             <label>
               First Name
@@ -85,21 +86,7 @@
             </label>
           </section>
 
-          <fieldset class="card-details">
-            <legend class="visually-hidden">Card details</legend>
-            <label>
-              Card Number
-              <input type="text" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456">
-            </label>
-            <label>
-              Expiration Date
-              <input type="text" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY">
-            </label>
-            <label>
-              CVV
-              <input type="text" inputmode="numeric" autocomplete="cc-csc" placeholder="Enter CVV">
-            </label>
-          </fieldset>
+          <p>Payment details are handled by a payment provider in a live checkout.</p>
         </fieldset>
       </form>
 
@@ -118,18 +105,19 @@
           <p class="summary-placeholder" aria-hidden="true"></p>
           <dl class="order-totals">
             <dt>Subtotal</dt>
-            <dd>$60.00</dd>
+            <dd id="subtotal">$60.00</dd>
             <dt>Shipping</dt>
             <dd>$0.00</dd>
             <dt>Estimated Tax</dt>
-            <dd>$4.95</dd>
+            <dd id="tax">$4.95</dd>
           </dl>
         </section>
 
         <nav class="purchase-actions" aria-label="Purchase actions">
           <a class="cancel-purchase" href="Cart-index.html">Cancel Purchase</a>
-          <button class="submit-purchase" type="submit" form="checkout-form">Submit Purchase</button>
+          <button class="submit-purchase" type="submit" form="checkout-form">Preview Purchase</button>
         </nav>
+        <p id="checkout-status" role="status"></p>
       </aside>
     </section>
   </main>
@@ -137,5 +125,16 @@
   <footer class="checkout-footer">
     <p>TTU Marketplace | ENGR 1340 Project 2</p>
   </footer>
+<script>
+    const requested = Number(new URLSearchParams(location.search).get('quantity'));
+    const quantity = Number.isInteger(requested) && requested >= 1 && requested <= 99 ? requested : 1;
+    document.querySelector('#subtotal').textContent = '$' + (60 * quantity).toFixed(2);
+    document.querySelector('#tax').textContent = '$' + (4.95 * quantity).toFixed(2);
+    document.querySelector('#checkout-form').addEventListener('submit', event => {
+      event.preventDefault();
+      document.querySelector('#checkout-status').textContent =
+        'Checkout preview complete. No order or charge was placed.';
+    });
+  </script>
 </body>
 </html>
