@@ -142,3 +142,11 @@
   .checkout-layout { grid-template-columns: minmax(0, 1fr); }
   .checkout-tools { justify-content: flex-start; }
 }
+
+.about-heading { text-align: center; }
+.about-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 2rem;
+  margin-top: clamp(2rem, 8vw, 6rem);
+}

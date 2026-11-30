@@ -407,3 +407,13 @@ main {
 
 }
 
+
+@media (min-width: 701px) {
+    .header {
+        background: linear-gradient(#cc0000 0 48%, #fff 48% 100%);
+    }
+
+    .home-tab {
+        box-shadow: 0 14px 0 10px #cc0000;
+    }
+}

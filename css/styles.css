@@ -144,3 +144,5 @@ main {
   .other-listings > h2 { font-size: clamp(25px, 8vw, 36px); }
   .upload-icon { margin-right: 0; align-self: flex-start; width: 80px; height: 80px; }
 }
+
+.card h2 a { color: inherit; }

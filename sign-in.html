@@ -4,24 +4,62 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Account | TTU Marketplace</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/account.css">
+  <script src="account.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="site-brand" href="index.html">TTU Marketplace</a>
-    <nav class="primary-navigation" aria-label="Primary navigation">
-      <a href="index.html">Home</a>
-      <a href="index.html#listings">Buying</a>
-      <a href="create-listing.html">Selling</a>
-      <a href="sign-in.html" aria-current="page">Account</a>
-      <a href="Cart-index.html">Cart</a>
-    </nav>
-  </header>
-  <main class="site-main">
-    <h1>Marketplace Account</h1>
-    <p>This is the class demo. Sign-in requires an account service.</p>
-    <p><a href="index.html#listings">Browse listings</a></p>
+  <a class="account-home" href="index.html" aria-label="Marketplace homepage"><img src="ttu%20logo.png" alt=""></a>
+  <main>
+    <h1>TTU Marketplace</h1>
+    <p id="demo-note">Class demo. Use sample details only.</p>
+    <section id="email">
+      <h2>Sign in to use TTU MKT.</h2>
+      <form data-next="password" aria-describedby="demo-note">
+        <label><span class="visually-hidden">Email</span><input type="email" placeholder="Email" required></label>
+        <button>Continue</button>
+      </form>
+      <p class="divider">or</p>
+      <button type="button" class="alternative" id="ttu-account">Continue with TTU Account</button>
+      <label class="stay"><input type="checkbox"> Stay signed in?</label>
+      <p>New here? <a href="#create">Create an account.</a></p>
+    </section>
+    <section id="password" hidden>
+      <h2>Welcome!</h2>
+      <p id="demo-email">user@example.com</p>
+      <p>Not you? <a href="#email">Switch account.</a></p>
+      <form data-next="home" aria-describedby="demo-note">
+        <label><span class="visually-hidden">Demo password</span><input type="password" autocomplete="off" placeholder="Password" required></label>
+        <button>Continue</button>
+      </form>
+      <p><a class="alternative" href="#email">Use something else &gt;</a></p>
+      <p><a href="#reset">Forgot your password?</a></p>
+    </section>
+    <section id="create" hidden>
+      <form data-next="create-details" aria-describedby="demo-note">
+        <label>Enter your name:<input type="text" placeholder="Your name" required></label>
+        <label>Enter your date of birth:<input type="text" placeholder="MM/DD/YYYY" required></label>
+        <button>Continue</button>
+      </form>
+      <p><a href="#email">Back to sign in</a></p>
+    </section>
+    <section id="create-details" hidden>
+      <form data-next="email" aria-describedby="demo-note">
+        <label>Enter your email:<input type="email" placeholder="Email" required></label>
+        <label>Enter your password:<input type="password" autocomplete="off" placeholder="Password" required></label>
+        <button>Continue</button>
+      </form>
+      <p><a href="#create">Back</a></p>
+    </section>
+    <section id="reset" hidden>
+      <h2>Verification code preview</h2>
+      <p><a href="#email">Use a different email.</a></p>
+      <form data-next="password" aria-describedby="demo-note">
+        <label><span class="visually-hidden">Demo verification code</span><input type="text" inputmode="numeric" pattern="[0-9]{6}" placeholder="Enter any six-digit code" required></label>
+        <button>Continue</button>
+      </form>
+      <p><button type="button" id="resend" class="text-button">Send another code.</button></p>
+    </section>
+    <p id="account-status" role="status"></p>
   </main>
-  <footer class="site-footer"><p>TTU Marketplace</p></footer>
 </body>
 </html>
