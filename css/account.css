@@ -43,3 +43,19 @@ button, .alternative {
 .text-button { background: none; color: #453c9c; text-decoration: underline; }
 #demo-note { color: #555; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Scale the sign-in frame to the available browser space. */
+body { padding-bottom: clamp(1.5rem, 5vh, 4rem); }
+main {
+  width: min(100% - 2rem, 72rem);
+  padding-top: clamp(0.5rem, 2vh, 1.75rem);
+  font-size: clamp(1rem, 1.55vw, 1.5rem);
+}
+h1 { font-size: clamp(2rem, 4.1vw, 4.5rem); }
+h2 { font-size: clamp(1.25rem, 2vw, 2rem); }
+form { gap: clamp(0.75rem, 2.5vh, 1.75rem); }
+form label { width: min(100%, clamp(20rem, 36vw, 34rem)); }
+button, .alternative { min-width: min(100%, clamp(13rem, 25vw, 25rem)); }
+.divider { margin-block: clamp(1.2rem, 4vh, 3rem); }
+.stay { margin-block: clamp(0.75rem, 2.5vh, 1.75rem); }
+#demo-note { margin-block: 0.5rem 1rem; font-size: 0.8em; }
